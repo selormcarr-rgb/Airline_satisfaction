@@ -1,0 +1,7 @@
+model,inputs,OOF AUC,fold mean,fold std,threads,"time, s"
+Constant (class prior),0,0.5,0.5,0.0,1,0
+Rule: Business class + boarding,2,0.88019,0.88019,0.00112,1,0
+Logistic regression,103,0.94869,0.94869,0.0005,1,43
+Random forest,23,0.95671,0.95671,0.00051,6,296
+XGBoost,23,0.95858,0.95858,0.00055,2,126
+LightGBM,23,0.95867,0.95867,0.00073,2,65

@@ -1,0 +1,3 @@
+model,stopping on the scored fold,stopping inside the training fold,difference
+XGBoost,0.95858,0.95829,-0.00029
+LightGBM,0.95867,0.95852,-0.00015
