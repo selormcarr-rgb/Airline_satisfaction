@@ -1,0 +1,17 @@
+model,features,n_inputs,OOF AUC,fold std,change,folds improved,max iterations
+Logistic regression,Baseline features,25,0.93682,0.0005,0.0,0,28
+Logistic regression,+ rating yes/no,103,0.94869,0.0005,0.01187,5,59
+Logistic regression,+ rating summaries,28,0.9381,0.00053,0.00128,5,32
+Logistic regression,+ rating x trip,33,0.93961,0.00041,0.00279,5,66
+Logistic regression,+ all three groups,114,0.95007,0.00044,0.01324,5,74
+Logistic regression,- gender,24,0.9368,0.00051,-3e-05,0,27
+Logistic regression,- delays,22,0.93651,0.00051,-0.00031,0,27
+Logistic regression,- N/A count,24,0.92172,0.00042,-0.01511,0,26
+LightGBM,Baseline features,23,0.95867,0.00073,0.0,0,239
+LightGBM,+ rating yes/no,101,0.95855,0.00057,-0.00013,1,236
+LightGBM,+ rating summaries,26,0.95843,0.00057,-0.00024,1,180
+LightGBM,+ rating x trip,31,0.95868,0.00066,0.0,2,182
+LightGBM,+ all three groups,112,0.95859,0.00063,-8e-05,2,182
+LightGBM,- gender,22,0.95858,0.00064,-0.0001,1,263
+LightGBM,- delays,20,0.95852,0.00062,-0.00016,1,247
+LightGBM,- N/A count,22,0.95856,0.00062,-0.00012,1,257

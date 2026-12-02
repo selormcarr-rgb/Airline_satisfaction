@@ -14,13 +14,13 @@ We predict the **probability that the passenger is satisfied**.
   In plain words: take one satisfied and one unsatisfied passenger at random — AUC is the
   chance the model ranks the satisfied one higher. 0.5 = guessing, 1.0 = perfect. It rewards
   correct *ranking*, not a 0.5 cut-off, and is not affected by class imbalance.
-* **Data:** 699,635 training rows, 299,844 test rows, 22 features (synthetic data generated
+* **Data:** 699,635 training rows, 299,844 test rows, 21 features (synthetic data generated
   by Kaggle from the original *Airline Passenger Satisfaction* survey).
 
 ## Team and roles
 | Member | Role | Owns |
 |---|---|---|
-| Harisson Tenu | Data & EDA | `notebooks/01_data_eda.ipynb`, figures, data description |
+| Harisson Tenu | Data, EDA & features | `notebooks/01_data_eda.ipynb`, `notebooks/04_feature_engineering.ipynb`, `src/features.py`, figures, data description |
 | Emmanuel Gyamfi Kwarteng | Preprocessing & validation | `src/preprocess.py`, `notebooks/02_preprocessing_validation.ipynb` |
 | Eno Daniel Simeon | Modelling & submissions | `notebooks/03_baselines_submission.ipynb`, Kaggle submissions |
 
@@ -29,10 +29,12 @@ We predict the **probability that the passenger is satisfied**.
 data/            competition CSVs (train, test, sample_submission — committed for
                  convenience; the original source is the Kaggle competition page)
 src/preprocess.py  shared cleaning, encoding and scaling
+src/features.py    engineered features and feature removal
 notebooks/
   01_data_eda.ipynb                 data description, EDA, missing values & anomalies
   02_preprocessing_validation.ipynb encoding, scaling, 5-fold CV scheme
   03_baselines_submission.ipynb     baselines, logistic regression, LightGBM, submission
+  04_feature_engineering.ipynb      new and removed features, each checked on the CV folds
 figures/         plots and the results table used in the report
 submissions/     files uploaded to Kaggle
 report/          intermediate status report slides
@@ -43,7 +45,7 @@ report/          intermediate status report slides
 pip install -r requirements.txt
 # the CSVs are already in data/. To re-download them from Kaggle instead:
 # kaggle competitions download -c playground-series-s6e10 -p data && unzip data/*.zip -d data
-# run notebooks 01 → 02 → 03 from the notebooks/ folder
+# run notebooks 01 → 02 → 03 → 04 from the notebooks/ folder
 # (they overwrite figures/ and submissions/)
 ```
 
@@ -57,6 +59,20 @@ pip install -r requirements.txt
 | LightGBM (untuned, early stopping) | **0.9587** | 0.0007 |
 
 Kaggle public leaderboard (LightGBM baseline): **`FILL IN AFTER UPLOAD`**
+
+## Feature engineering (change in OOF ROC AUC, same folds)
+| Change | Logistic regression | LightGBM |
+|:--|--:|--:|
+| + yes/no column for each rating level | **+0.0119** | −0.0001 |
+| + rating mean, minimum, number of 5s | +0.0013 | −0.0002 |
+| + key ratings × business trip / class | +0.0028 | 0.0000 |
+| + all three groups | +0.0132 | −0.0001 |
+| − gender | 0.0000 | −0.0001 |
+| − delays | −0.0003 | −0.0002 |
+| − count of "not applicable" ratings | −0.0151 | −0.0001 |
+
+The yes/no columns lift logistic regression from 0.9368 to 0.9487. LightGBM does not gain from
+any change. Details in `notebooks/04_feature_engineering.ipynb`.
 
 ## References
 * Original dataset: [Airline Passenger Satisfaction (Kaggle)](https://www.kaggle.com/datasets/teejmahal20/airline-passenger-satisfaction)
