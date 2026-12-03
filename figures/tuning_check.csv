@@ -1,0 +1,3 @@
+,default,tuned,gain from tuning
+search folds,0.95867,0.95914,0.00046
+"new folds, strict early stopping",0.95843,0.95901,0.00059
