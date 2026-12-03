@@ -1,0 +1,4 @@
+model,OOF AUC,fold std,change vs tuned LightGBM,folds above tuned LightGBM
+"LightGBM, default",0.95867,0.00073,-0.00046,0
+"LightGBM, tuned",0.95914,0.00064,0.0,0
+CatBoost,0.95864,0.00068,-0.0005,0

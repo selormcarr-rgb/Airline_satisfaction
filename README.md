@@ -21,7 +21,7 @@ We predict the **probability that the passenger is satisfied**.
 | Member | Role | Owns |
 |---|---|---|
 | Harisson Tenu | Data, EDA & features | `notebooks/01_data_eda.ipynb`, `notebooks/04_feature_engineering.ipynb`, `src/features.py`, figures, data description |
-| Emmanuel Gyamfi Kwarteng | Preprocessing, validation & model comparison | `src/preprocess.py`, `notebooks/02_preprocessing_validation.ipynb`, `notebooks/05_model_comparison.ipynb` |
+| Emmanuel Gyamfi Kwarteng | Preprocessing, validation & model comparison | `src/preprocess.py`, `notebooks/02_preprocessing_validation.ipynb`, `notebooks/05_model_comparison.ipynb`, `notebooks/07_catboost.ipynb` |
 | Eno Daniel Simeon | Modelling & submissions | `notebooks/03_baselines_submission.ipynb`, `notebooks/06_tuning_final_model.ipynb`, Kaggle submissions |
 
 ## Repository structure
@@ -37,6 +37,7 @@ notebooks/
   04_feature_engineering.ipynb      new and removed features, each checked on the CV folds
   05_model_comparison.ipynb         four model types on the same folds
   06_tuning_final_model.ipynb       random search, final model, submission
+  07_catboost.ipynb                 CatBoost on the same folds
 figures/         plots and the results table used in the report
 submissions/     files uploaded to Kaggle
 report/          intermediate status report slides
@@ -47,7 +48,7 @@ report/          intermediate status report slides
 pip install -r requirements.txt
 # the CSVs are already in data/. To re-download them from Kaggle instead:
 # kaggle competitions download -c playground-series-s6e10 -p data && unzip data/*.zip -d data
-# run notebooks 01 → 02 → 03 → 04 → 05 → 06 from the notebooks/ folder
+# run notebooks 01 → 02 → 03 → 04 → 05 → 06 → 07 from the notebooks/ folder
 # (they overwrite figures/ and submissions/)
 ```
 
@@ -62,16 +63,27 @@ pip install -r requirements.txt
 | Random forest (untuned) | 0.9567 | 0.0005 |
 | XGBoost (untuned, early stopping) | 0.9586 | 0.0006 |
 | LightGBM (untuned, early stopping) | 0.9587 | 0.0007 |
+| CatBoost (untuned, early stopping) | 0.9586 | 0.0007 |
 | **LightGBM, tuned (final model)** | **0.9591** | 0.0006 |
 | Average: tuned LightGBM + XGBoost | 0.9591 | 0.0006 |
 
-Untuned LightGBM and XGBoost are effectively tied (`notebooks/05_model_comparison.ipynb`).
+Untuned LightGBM, XGBoost and CatBoost are effectively tied
+(`notebooks/05_model_comparison.ipynb`, `notebooks/07_catboost.ipynb`).
 A random search over 20 settings raises LightGBM by 0.0005, higher on all 5 folds. Averaging it
 with XGBoost adds nothing, so the tuned LightGBM is the final model
 (`notebooks/06_tuning_final_model.ipynb`).
 
-Kaggle public leaderboard (LightGBM baseline): **`FILL IN AFTER UPLOAD`**<br>
-Kaggle public leaderboard (tuned LightGBM, `submissions/submission_lgb_tuned.csv`): **`FILL IN AFTER UPLOAD`**
+### Kaggle leaderboard
+Late submissions (the competition closed on 31 October 2026).
+
+| Submission | Cross-validation | Public | Private |
+|:--|--:|--:|--:|
+| `submission_lgb_baseline.csv` (untuned LightGBM) | 0.95867 | 0.95830 | 0.95934 |
+| `submission_lgb_tuned.csv` (final model) | 0.95914 | 0.95847 | 0.95960 |
+
+Leaderboard scores are within 0.0007 of cross-validation, about the spread between folds.
+Tuning also helps on the leaderboard, but less (+0.0002 public, +0.0003 private) than on
+cross-validation (+0.0005), probably in part because the best of 20 settings was picked on those folds.
 
 ## Feature engineering (change in OOF ROC AUC, same folds)
 | Change | Logistic regression | LightGBM |
